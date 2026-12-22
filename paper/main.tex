@@ -1,0 +1,570 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={The critical window for percolation on preferential attachment graphs with fixed out-degree},pdfauthor={Yitzchak Shmalo}}
+
+\title[The critical window for preferential attachment graphs]{The critical window for percolation on preferential attachment graphs with fixed out-degree}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{December 2026}
+\subjclass[2020]{05C80, 60K35, 60C05}
+\keywords{preferential attachment graph, percolation, critical window, largest component, second moment method}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Keep each edge of a preferential attachment graph with fixed out-degree $m\ge2$ and offset $\delta>0$ with probability $p$. Van der Hofstad's Saint-Flour notes ask for the sizes of the largest critical components and for the width of the critical window. An earlier paper of the author proved that the largest component is at most of order $\sqrt n/\log n$ when $\limsup(p_n-p_c)(\log n)^2$ is below an explicit constant $\lambda_*$. We prove the matching lower bound for every fixed rank. More generally we find the order of the $j$-th largest component for every sequence $p_n\to p_c$ that stays below the line on which the mean operator of the local limit, killed at age $\log n$, has spectral radius one, and up to a bounded shift of that line. The order is $\sqrt n/\omega_n$ with an explicit $\omega_n$. It follows that $\sqrt n/\log n$ is the correct scale exactly in a window of width $(\log n)^{-2}$ with upper end $p_c+\lambda_*/(\log n)^2$. At that upper end there is a layer of width $(\log n)^{-3}$ in which the order is $\sqrt n$. Jorritsma, Maillard and M\"orters proved the first of these statements for graphs with independent edges and anticipated the second there. Edges of the present graphs are dependent. We compare the probability of a prescribed path with its continuum weight from both sides, with an error governed by the oldest vertices on the path.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Fix an integer $m\ge2$ and a real $\delta>0$. In the preferential attachment graph with fixed out-degree, vertices arrive one after the other. Each new vertex brings $m$ edges, and each of these edges attaches to an earlier vertex with probability proportional to its current degree plus $\delta$. Bond percolation with retention $p$ keeps every edge independently with probability $p$. We write $G_n(p)$ for the resulting graph on $n$ vertices and $\abs{\mathcal C_{(1)}}\ge\abs{\mathcal C_{(2)}}\ge\dots$ for its component sizes.
+
+Hazra, van der Hofstad and Ray~\cite{HvdHR} proved that a component of linear size exists if and only if $p>p_c$, for an explicit $p_c>0$. Open Problem~4.4 in van der Hofstad's Saint-Flour notes~\cite{vdH17} asks about the behaviour at $p_c$: ``What is the scaling of the largest critical cluster sizes, and what is the width of the scaling window.'' In~\cite{Shm26} the author proved an upper bound of order $\sqrt n/\log n$ for the largest component below a certain line. The matching lower bound and the behaviour at that line were left open there. Here we prove the lower bound and find the order of the largest components up to and including the line.
+
+\subsection{Results}
+The following constants describe the model. \phantomsection\label{def:1}Put
+\begin{gather*}
+ D=2m+\delta,\quad w=m+\delta,\quad \chi=\frac wD\in(\tfrac12,1),\quad \eta=\chi-\tfrac12=\frac{\delta}{2D},\\
+ A=\frac{mw}{D},\quad B=\frac{m(w+1)}{D},\quad C=\frac{(m-1)w}{D},\quad S=\sqrt{BC}.
+\end{gather*}
+Then $p_c=\eta/(A+S)$ by~\cite[Theorem~1.2]{HvdHR}. \phantomsection\label{def:2}For $p$ near $p_c$ put
+\[
+ d=d(p)=\eta-pA,\qquad \lambda_*=\frac{\pi^2}{2\eta S},
+\]
+\begin{equation}\label{eq:kL}
+\begin{aligned}
+ k(p)&=\sqrt{p^2S^2-d^2},&\qquad L(p)&=\frac{\pi-\arctan(k(p)/d)}{k(p)}&&(p>p_c),\\
+ \kappa(p)&=\sqrt{d^2-p^2S^2}&&&&(p<p_c).
+\end{aligned}
+\end{equation}
+Since $p^2S^2-d^2=(p(A+S)-\eta)(\eta-p(A-S))$ changes sign at $p_c$, both roots are real, and $d(p_c)=p_cS>0$. \phantomsection\label{def:3}The function $L$ decreases near $p_c$, tends to infinity as $p\downarrow p_c$, and satisfies
+\begin{equation}\label{eq:pL}
+ p=p_c+\frac{\lambda_*}{L(p)^2}+O\bigl(L(p)^{-3}\bigr).
+\end{equation}
+It has the following meaning~\cite[Section~3]{Shm26}. Measure the age of a vertex $v$ by $\log(n/v)$. The local limit of the graph is a branching process in which every individual has an age. Kill all individuals whose age exceeds $L$. The mean operator of the killed process has spectral radius one exactly when $L=L(p)$. In a graph with $n$ vertices the ages fill the interval $[0,\log n]$, so $L(p)$ should be compared with $\log n$.
+
+\phantomsection\label{def:4}Let $T=\log n$. For a sequence $p_n\to p_c$ put $L(p_c)=\infty$ and
+\begin{equation}\label{eq:omega}
+ \omega_n=\begin{cases}1+\min\{T,\ (L(p_n)-T)^+\},&p_n\ge p_c,\\[2pt] \min\{T,\ 1/\kappa(p_n)\}\;n^{\kappa(p_n)},&p_n<p_c.\end{cases}
+\end{equation}
+\phantomsection\label{def:5}For positive random variables $X_n$ and positive numbers $a_n$ we write $X_n\asymp_{\P}a_n$ if for every $\varepsilon>0$ there are $0<c<c'<\infty$ with $\P(ca_n\le X_n\le c'a_n)\ge1-\varepsilon$ for all large $n$. The three sequential models (a), (b) and (d) of~\cite{HvdHR} are recalled in Section~\ref{sec:paths}. Model (a) contains the collapsed graph used in~\cite{vdH17}.
+
+\begin{theorem}\label{thm:main}
+Let $G_n$ be model \textup{(a)}, \textup{(b)} or \textup{(d)}, started from any graph on two vertices with finitely many edges. Let $p_n\to p_c$, and suppose that for some constant $M$ we have $L(p_n)\ge\log n-M$ whenever $p_n>p_c$. Then for every fixed $j\ge1$
+\[
+ \abs{\mathcal C_{(j)}(G_n(p_n))}\asymp_{\P}\frac{\sqrt n}{\omega_n},\qquad\text{and}\qquad \E\abs{\mathcal C_{(1)}(G_n(p_n))}=O\Big(\frac{\sqrt n}{\omega_n}\Big).
+\]
+\end{theorem}
+
+The next statement translates this to the parameter $\theta_n=(p_n-p_c)(\log n)^2$\phantomsection\label{def:6}.
+
+\begin{corollary}\label{cor:window}
+Let $G_n$ be as in Theorem~\ref{thm:main} and let $p_n\in[0,1]$. Fix $j\ge1$.
+\begin{enumerate}
+\item If $\theta_n$ stays in a compact subset of $(-\infty,\lambda_*)$, then $\abs{\mathcal C_{(j)}}\asymp_{\P}\sqrt n/\log n$.
+\item If $p_n=p_c+\lambda_*(\log n)^{-2}+O((\log n)^{-3})$, then $\abs{\mathcal C_{(j)}}\asymp_{\P}\sqrt n$.
+\item If $p_n\to p_c$ and $\theta_n\to-\infty$, then $\abs{\mathcal C_{(j)}}\asymp_{\P}\kappa(p_n)\,n^{1/2-\kappa(p_n)}$.
+\item If $\theta_n\to-\infty$, then $\abs{\mathcal C_{(1)}}\log n/\sqrt n\to0$ in probability. If $\liminf\theta_n\ge\lambda_*$, then $\abs{\mathcal C_{(1)}}\log n/\sqrt n\to\infty$ in probability.
+\end{enumerate}
+\end{corollary}
+
+So the largest component has order $\sqrt n/\log n$ for sequences with $\theta_n$ in a compact subset of $(-\infty,\lambda_*)$, and it leaves this order when $\theta_n$ leaves $(-\infty,\lambda_*)$ in either direction. In this sense the window has width $(\log n)^{-2}$. Between the interior and the upper end the size interpolates: if $L(p_n)-\log n\to\infty$ while $L(p_n)/\log n\to1$, the order is $\sqrt n/(L(p_n)-\log n)$.
+
+The general definition of a critical window in~\cite[(4.1.12)--(4.1.14)]{vdH17} uses the ratio $\abs{\mathcal C_{(2)}}/\abs{\mathcal C_{(1)}}$. By Theorem~\ref{thm:main} this ratio is bounded away from zero in probability along every sequence covered by the theorem, whether $\theta_n$ tends to $-\infty$, stays bounded or sits at the upper end. The theorem does not decide whether the ratio is bounded below with probability tending to one, which is what separates the barely subcritical sequences of~\cite{vdH17} from those in the critical window. Our window refers to the order of the sizes.
+
+\subsection{Earlier work}
+The critical value and the mean kernel are due to Hazra, van der Hofstad and Ray~\cite{HvdHR}. The local limit is the P\'olya point tree of Berger, Borgs, Chayes and Saberi~\cite{BBCS14}. The upper bound in part (1) of Corollary~\ref{cor:window} is in~\cite[Theorem~1.2]{Shm26}, which also shows that the density of the giant component is $\exp(-(1+o(1))L(p)/2)$ as $p\downarrow p_c$.
+
+Jorritsma, Maillard and M\"orters~\cite{JMM25} treated graphs in which the edges are independent and vertex $j$ is joined to an earlier vertex $i$ with probability about $\beta i^{-\gamma}j^{\gamma-1}$. This class contains the uniformly grown random graph, for which Bollob\'as, Janson and Riordan~\cite{BJR05} had proved that the transition has infinite order. For all sequences with $\limsup4\beta_c(\beta_n-\beta_c)(\log n)^2<\pi^2$ they found the order of the largest component~\cite[Theorem~2.2]{JMM25}. Parts (1), (3) and (4) of Corollary~\ref{cor:window} with $j=1$ are the counterparts of their Corollary~2.4 for the dependent graphs considered here, with $2\eta S(p-p_c)$ in place of $4\beta_c(\beta-\beta_c)$. In~\cite[Remark~2.7]{JMM25} they anticipate a secondary window at the upper end, of unknown width, in which the order passes from $\sqrt n/\log n$ to $\sqrt n$ and beyond. Part (2) and Theorem~\ref{thm:main} describe the lower half of this passage for preferential attachment with fixed out-degree: the order $\sqrt n$ occurs when $L(p_n)=\log n+O(1)$, a layer of width $(\log n)^{-3}$ in $p$.
+
+Van der Hofstad and Zhu~\cite{vdHZ25} count paths in preferential attachment graphs with two-sided bounds in their work on typical distances. M\"orters and Schleicher~\cite{MS26}, and Banerjee, Bhamidi, van der Hofstad and Ray~\cite{BBvdHR25}, studied the largest component below criticality in related models. For infinite-variance degrees, where $p_c=0$, M\"orters and Sch\"atze~\cite{MSch26} found a different window. When edges are added by preferential attachment to a fixed vertex set, the critical window is of Erd\H{o}s--R\'enyi type, with components of order $n^{2/3}$~\cite{JW21,Shm26b}. A survey of percolation on random graphs is~\cite{vdH25}.
+
+\subsection{Method}
+The proof uses first and second moments of the number of vertices connected to a set of old vertices, those with labels in $[2r,3r]$ for a large constant $r$. There are three points.
+
+First, edges are dependent, through the degrees. The probability that a prescribed set of edges is present can be computed by running the attachment process backwards~\cite[Section~4.1]{Shm26}. This gave an upper bound for path probabilities with no loss that accumulates along the path. Lemma~\ref{lem:lower} gives a lower bound of the same kind. The loss is a factor $\exp(-cJ^2)$ with $J=\sum_vv^{-1/2}$ over the vertices of the path, however long the path is.
+
+Second, the sum of the path weights is an explicit Green function on the age interval. If only vertices with labels above $r$ are used, the interval has length $\Lambda=\log(n/r)$ up to a vanishing error, and the Green function has a pole at $\Lambda=L(p)$. The bounds in Section~\ref{sec:green} are uniform up to a bounded distance from this pole. A large $r$ keeps $\Lambda$ at that distance even when $\log n$ exceeds $L(p)$ by a constant, and this gives the upper end of the window.
+
+Third, one must show that few connections are counted twice. A pair of vertices joined by two paths produces a path with a detour, and two connections that meet produce a tree with four marked vertices. The mean number of such configurations is given by integrals like $\int_r^\infty u^{-2}\,du$ over the positions of the vertices where the branches meet, relative to the main term, and this is a factor $1/r$. The variance is then at most $C'/r$ times the square of the mean, and $r$ is chosen large.
+
+\phantomsection\label{def:7}Throughout, $c$ and $C'$ denote positive constants that may change from line to line. They depend only on $m$, $\delta$, the initial graph, the constant $M$ of Theorem~\ref{thm:main} and the sequence $(p_n)$, and in particular not on $r$. Statements about large $n$ may need $n\ge n_0(r)$. A symbol that is used in more than one section is listed in Appendix~\ref{app:notation}.
+
+\section{The graphs and the weight of a path}\label{sec:paths}
+
+\subsection{Models}
+Vertices $1$ and $2$ carry a fixed initial graph. Vertex $v\ge3$ arrives with $m$ stubs $(v,1),\dots,(v,m)$, which are placed in this order. Stub $(v,j)$ attaches to an earlier vertex $u<v$ with probability $(d_u+\delta)/c_{v,j}$, where $d_u$ is the current degree of $u$, and otherwise forms a self-loop at $v$. The three models of~\cite{HvdHR} differ in the rule for self-loops, and there are none in model (d). We use the following two facts, which are (P1) and (P3) in~\cite[Section~2]{Shm26}. The formulas for $c_{v,j}$ are given there.
+\begin{itemize}
+\item[(P1)] The numbers $c_{v,j}$ are deterministic and $\abs{c_{v,j}-Dv}\le\beta$ for a constant $\beta$.
+\item[(P2)] When vertex $v$ is complete, its degree plus $\delta$ equals $w+\ell_v$, where $\ell_v$ is its number of self-loops.
+\end{itemize}
+
+\phantomsection\label{def:8}Fix a large integer $b$, depending only on $m$, $\delta$ and the initial graph. For an integer $r$ put $N=n-b$. The \emph{suffix} is the set of vertices $x$ with $r+b<x\le n$, and the \emph{cell} of $x$ is $I_x=[x-b-1,x-b]$. The cells of the suffix cover $[r,N]$. We write $z^{\underline e}=z(z-1)\cdots(z-e+1)$ and $z^{\overline f}=z(z+1)\cdots(z+f-1)$. For $0<t<u$ put
+\[
+ q(t,u)=q(u,t)=D^{-1}t^{-(1-\chi)}u^{-\chi}.
+\]
+
+\subsection{Upper bound}
+Let $\Gamma$ be a finite pattern of edges on given distinct suffix vertices. Parallel edges are allowed. In each edge the younger endpoint is the one that sends the stub. Let $e_x$ and $f_x$ be the numbers of edges of $\Gamma$ in which $x$ is the younger and the older endpoint. An \emph{embedding} of $\Gamma$ in $G_n(p)$ is a choice of distinct stubs for the edges of $\Gamma$ such that every stub attaches to the prescribed older endpoint and its edge is kept.
+
+\begin{lemma}[from {\cite[Section~4]{Shm26}}]\label{lem:upper}
+If $b$ is large enough and $r\ge r_1$ for a constant $r_1$, then the expected number of embeddings of $\Gamma$ is at most
+\begin{equation}\label{eq:upper}
+ \prod_xm^{\underline{e_x}}\,w^{\overline{f_x}}\prod_{\{x,y\}\in\Gamma}p\,q(t_x,t_y)
+\end{equation}
+for every choice of points $t_x\in I_x$. Let $u_1$ be a fixed label. If $\Gamma$ also has edges from suffix vertices $x$ to vertices $u\le u_1$, with at most two edges at each such $u$, then \eqref{eq:upper} holds with the following changes: the factor $p\,q$ of such an edge is replaced by $Kt_x^{-\chi}$, where $K$ depends on $u_1$, and the vertices $u\le u_1$ are left out of the first product.
+\end{lemma}
+
+\begin{proof}
+Fix distinct stubs for the edges. By~\cite[Lemma~4.1]{Shm26} and the independence of the percolation, the probability that they attach as prescribed and are kept is at most the product of the factors $w^{\overline{f_x}}$ over the suffix vertices, a similar factor for each vertex $u\le u_1$, and a factor $p\,\Pi$ for each edge. By~\cite[(4.4)]{Shm26} we have $\Pi\le q(t_x,t_y)$ for an edge between suffix vertices $x$ and $y$, for all points of the two cells. For an edge from $x$ to $u\le u_1$, \cite[Lemma~4.2]{Shm26} gives $\Pi\le C'x^{-\chi}\le C't_x^{-\chi}$ with a constant that depends on $u_1$. At most two edges end at $u$, so the factor for $u$ is bounded, and $K$ collects these constants. The stubs can be chosen in $\prod_xm^{\underline{e_x}}$ ways, also when there are parallel edges.
+\end{proof}
+
+The shift $b$ of the cells absorbs a factor $1+O(1/x)$ for every edge with older endpoint $x$. This is why no constant is raised to the number of edges.
+
+\subsection{Lower bound for a path}
+
+\begin{lemma}\label{lem:lower}
+Let $x_0,\dots,x_l$ be distinct suffix vertices, $r\ge r_1$, and let $\Gamma$ be the pattern with the edges $\{x_{i-1},x_i\}$. For all $t_i\in I_{x_i}$, the expected number of embeddings of $\Gamma$ in $G_n(p)$ is at least
+\[
+ \exp(-c_1J^2)\prod_xm^{\underline{e_x}}\,w^{\overline{f_x}}\prod_{i=1}^lp\,q(t_{i-1},t_i),\qquad J=\sum_{i=0}^lt_i^{-1/2},
+\]
+where $c_1$ depends only on $m$, $\delta$ and the initial graph.
+\end{lemma}
+
+\begin{proof}
+Fix distinct stubs $\tau_i$ for the edges and let $u_i$ be the older endpoint of edge $i$. We bound the probability that every $\tau_i$ attaches to $u_i$.
+
+\emph{Backward induction.} Order all stubs by time. Let $\mathcal F_\tau$ be the $\sigma$-field of the graph just before $\tau$ is placed. For a path vertex $u$ define $R_u(\tau)$ as follows. If $u$ is older than the vertex of $\tau$, it is the degree of $u$ plus $\delta$ at that time. If $\tau$ belongs to $u$, it is $w$ plus the current number of self-loops of $u$. If $u$ is younger, it is $w$. Let $a_u(\tau)$ be the number of edges $i$ with $u_i=u$ and $\tau_i\ge\tau$. Let $h(\tau)$ be the number of edges $i$ with $\tau_i>\tau$ for which $u_i$ is older than the vertex of $\tau$. We claim that
+\begin{equation}\label{eq:back}
+ \P\bigl(\tau_i\to u_i\text{ for all }i\text{ with }\tau_i\ge\tau\mid\mathcal F_\tau\bigr)\ge\prod_{\tau_i\ge\tau}\frac1{c_{\tau_i}}\prod_{\substack{\tau'\ge\tau\\ \tau'\notin\{\tau_i\}}}\Big(1+\frac{h(\tau')}{c_{\tau'}}\Big)\prod_uR_u(\tau)^{\overline{a_u(\tau)}} .
+\end{equation}
+After the last stub both sides are $1$. Suppose the claim holds at the stub $\tau^+$ after $\tau$. By (P2) the weight $R_u$ changes only when a stub attaches to $u$ or forms a self-loop at $u$, and then it grows by one. We use $(z+1)^{\overline a}=z^{\overline a}(1+a/z)$. If $\tau$ is not one of the $\tau_i$, then $a_u(\tau)=a_u(\tau^+)$, the stub attaches to an older vertex $u$ with probability $R_u(\tau)/c_\tau$, and self-loops can only increase the product. So
+\[
+ \E\Big[\prod_uR_u(\tau^+)^{\overline{a_u}}\,\Big|\,\mathcal F_\tau\Big]\ge\prod_uR_u(\tau)^{\overline{a_u}}\Big(1+\sum_{u\text{ older}}\frac{a_u}{c_\tau}\Big)=\prod_uR_u(\tau)^{\overline{a_u}}\Big(1+\frac{h(\tau)}{c_\tau}\Big).
+\]
+If $\tau=\tau_i$, it attaches to $u_i$ with probability $R_{u_i}(\tau)/c_\tau$, and $R_{u_i}(\tau)(R_{u_i}(\tau)+1)^{\overline{a_{u_i}(\tau^+)}}=R_{u_i}(\tau)^{\overline{a_{u_i}(\tau)}}$. This proves~\eqref{eq:back}. At the first stub the last product is $\prod_uw^{\overline{f_u}}$.
+
+\emph{Comparison with a product over edges.} Put $\Pi_i=c_{\tau_i}^{-1}\prod(1+1/c_{\tau'})$, where $\tau'$ runs over the stubs of vertices younger than $u_i$ that come before $\tau_i$. If the middle product in~\eqref{eq:back} is replaced by the product of all factors of the $\Pi_i$ other than $c_{\tau_i}^{-1}$, then at a stub $\tau'\notin\{\tau_i\}$ the factor $1+h/c$ is replaced by $(1+1/c)^h$, and at a stub $\tau'\in\{\tau_i\}$ the factor $1$ is replaced by $(1+1/c)^h$. Since $y-y^2/2\le\log(1+y)\le y$ for $y\ge0$, the logarithm increases by at most $h^2/(2c^2)$ in the first case and $h/c$ in the second. Let $N_v$ be the number of path vertices with label at most $v$. At a stub of vertex $v$ every edge counted in $h$ has its older endpoint among these vertices, and each vertex lies on at most two edges, so $h\le2N_v$. At most two of the $\tau_i$ belong to a given vertex, and then this vertex is on the path. For $r_1$ large, (P1) gives $c_{v,j}\ge Dv/2$ for suffix vertices. The total loss in the logarithm is thus at most
+\[
+ C'\sum_v\frac{N_v^2}{v^2}+C'\sum_{i}\frac{N_{x_i}}{x_i}\le C'\sum_{i,i'}\frac1{\max(x_i,x_{i'})}\le C'\Big(\sum_ix_i^{-1/2}\Big)^2\le C'J^2 .
+\]
+For the first sum we wrote $N_v^2$ as the number of pairs $(i,i')$ with $\max(x_i,x_{i'})\le v$ and used $\sum_{v\ge x}v^{-2}\le2/x$. In the last step we used $t_i\le x_i$.
+
+\emph{One edge.} Let $u<v$ be the endpoints of edge $i$. By (P1), $1/c_{y,j}\ge1/(Dy)-\beta/(D^2y^2)$, and $c_{y,j}^{-2}\le4/(Dy)^2$, so
+\[
+ \sum_{y=u+1}^{v-1}\sum_{j=1}^m\log\Big(1+\frac1{c_{y,j}}\Big)\ge\frac mD\sum_{y=u+1}^{v-1}\frac1y-\frac{C'}u\ge(1-\chi)\log\frac vu-\frac{C'}u,
+\]
+because $m/D=1-\chi$. With $c_{\tau_i}^{-1}\ge(Dv)^{-1}e^{-C'/v}$ this gives $\Pi_i\ge q(u,v)e^{-C'/u}$. If $t\in I_x$, then $t\le x\le t+b+1$, so replacing the labels by the points $t$ costs another factor $e^{-C'/t}$, with $t$ the point of the older endpoint. Every vertex is the older endpoint of at most two edges and $\sum_i1/t_i\le J^2$, so all these factors together are at least $e^{-C'J^2}$.
+
+The resulting bound does not depend on the choice of the stubs. There are $\prod_xm^{\underline{e_x}}$ choices, and each edge is kept with probability $p$.
+\end{proof}
+
+\subsection{Continuum paths}\label{ssec:cont}
+We now write the product in Lemmas~\ref{lem:upper} and~\ref{lem:lower} as a product over steps. A step from $x$ to $y$ has type $O$ if $y$ is older than $x$, and type $Y$ if $y$ is younger. \phantomsection\label{def:9}Let $c_{sO}$, $c_{sY}$ be given by the rows
+\[
+ c_R=(A,A),\qquad c_O=(A,B),\qquad c_Y=(C,A).
+\]
+For a path $x_0,\dots,x_l$ with step types $s_1,\dots,s_l$ and $s_0=R$ we have
+\begin{equation}\label{eq:charge}
+ D^{-l}\prod_xm^{\underline{e_x}}w^{\overline{f_x}}=\prod_{i=1}^lc_{s_{i-1}s_i}.
+\end{equation}
+Indeed, charge a step of type $O$ from $x$ to $y$ with the number of free stubs of $x$ and with $w$ for the first edge into $y$. Charge a step of type $Y$ with $m$ for the stubs of $y$, and with $w$ or $w+1$ for the edge into $x$. Free stubs number $m-1$ if $x$ was reached by a step of type $Y$ and $m$ otherwise, and the factor $w+1$ occurs if $x$ was reached by a step of type $O$.
+
+Let $\bar q(t,u)=Dq(t,u)$. A \emph{continuum path} from $t$ in state $s_0\in\{R,O,Y\}$ is a sequence $t_0=t,t_1,\dots,t_l$ in $[r,N]$ with $l\ge0$. Its weight is $\prod_ip\,c_{s_{i-1}s_i}\bar q(t_{i-1},t_i)$, where $s_i$ is $O$ or $Y$ according to $t_i<t_{i-1}$ or $t_i>t_{i-1}$. We integrate over $t_1,\dots,t_l$ and sum over $l$. \phantomsection\label{def:10}Let $H_s(t)$ be the total mass of all continuum paths from $t$ in state $s$, including the path of length zero, which has mass one. Let $G_s(t,u)$ be the density at $u$ of the endpoint of the paths of length at least one. Put $H=\max_sH_s$ and $G=\max_sG_s$. If a path is cut at an inner vertex, its weight is the product of the weights of the two pieces, where the second piece starts in the state in which the first one ended. So the mass of paths through a marked inner point is bounded by the product of a first factor and $G$ or $H$.
+
+By Lemma~\ref{lem:upper}, \eqref{eq:charge} and integration over cells, which have length one, the expected number of paths from a suffix vertex $x$ inside the suffix is at most $H_R(t)$ for every $t\in I_x$.
+
+\section{The Green function on the age interval}\label{sec:green}
+
+\subsection{An explicit formula}
+\phantomsection\label{def:11}Let $\Lambda=\log(N/r)$. For $t\in[r,N]$ put $y=\log(N/t)$ and $z=z_t=\log(t/r)=\Lambda-y$. Let
+\[
+ \mathsf c(z)=\cos kz,\quad \mathsf s(z)=\frac{\sin kz}k\quad(p>p_c),\qquad \mathsf c(z)=\cosh\kappa z,\quad\mathsf s(z)=\frac{\sinh\kappa z}\kappa\quad(p<p_c),
+\]
+and $\mathsf c=1$, $\mathsf s(z)=z$ for $p=p_c$. \phantomsection\label{def:12}Put
+\begin{equation}\label{eq:W}
+ W(z)=\mathsf c(z)+d\,\mathsf s(z),\qquad \ell(y)=\bigl(W(y),\,pC\,\mathsf s(y)\bigr),\qquad \rho(y)=\bigl(pB\,\mathsf s(\Lambda-y),\,W(\Lambda-y)\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:green}
+Suppose $\mathsf s>0$ and $W>0$ on $(0,\Lambda]$. Let $t,u\in[r,N]$ have $y=\log(N/t)$, $y'=\log(N/u)$, and let $s\in\{R,O,Y\}$. Write $\ell=(\ell_1,\ell_2)$, $\rho=(\rho_1,\rho_2)$. Then
+\[
+ G_s(t,u)=\frac{p}{W(\Lambda)\sqrt{tu}}\times\begin{cases}\bigl(c_s\cdot\ell(y)\bigr)\,\rho_2(y')\ \text{or}\ \bigl(c_s\cdot\ell(y)\bigr)\,\rho_1(y'),&y<y',\\ \bigl(c_s\cdot\rho(y)\bigr)\,\ell_2(y')\ \text{or}\ \bigl(c_s\cdot\rho(y)\bigr)\,\ell_1(y'),&y>y',\end{cases}
+\]
+summed over the two alternatives, which are the densities of paths whose last step has type $O$ and $Y$ respectively.
+\end{lemma}
+
+\begin{proof}
+Let $f=(f_O,f_Y)$ be bounded and nonnegative on $[0,\Lambda]$. Let $h_s(y)$ be the integral of $f$ over the endpoints of continuum paths from $t=Ne^{-y}$ in state $s$, where $f$ is evaluated at the last state, and for the empty path at $s$. For $s\in\{O,Y\}$ the function $h$ is the smallest nonnegative solution of
+\begin{equation}\label{eq:int}
+ h_s(y)=f_s(y)+p\,c_{sO}\int_y^\Lambda e^{-\chi(y'-y)}h_O(y')\,dy'+p\,c_{sY}\int_0^ye^{(1-\chi)(y-y')}h_Y(y')\,dy',
+\end{equation}
+since $\bar q(t,u)\,du$ becomes $e^{-\chi(y'-y)}dy'$ for $u<t$ and $e^{(1-\chi)(y-y')}dy'$ for $u>t$. Put $g_s=e^{-y/2}h_s$, $\phi_s=e^{-y/2}f_s$ and
+\[
+ U(y)=\int_y^\Lambda e^{-\eta(y'-y)}g_O(y')\,dy',\qquad V(y)=\int_0^ye^{-\eta(y-y')}g_Y(y')\,dy'.
+\]
+Since $\chi=\frac12+\eta$, equation~\eqref{eq:int} says $g_s=\phi_s+p\,c_s\cdot(U,V)$, and it is equivalent to
+\begin{equation}\label{eq:ode}
+ U'=dU-pBV-\phi_O,\qquad V'=pCU-dV+\phi_Y,\qquad V(0)=0,\ U(\Lambda)=0.
+\end{equation}
+The matrix of this system has trace zero, and its square is $(d^2-p^2S^2)$ times the identity. Hence $\ell$ and $\rho$ solve the homogeneous system, $\ell(0)=(1,0)$ and $\rho(\Lambda)=(0,1)$. The determinant $\ell_1\rho_2-\ell_2\rho_1$ is constant and equals $W(\Lambda)$, its value at $y=\Lambda$. It is not zero, so~\eqref{eq:ode} has only one solution, and variation of constants gives it as
+\[
+ (U,V)(y)=\frac{\ell(y)}{W(\Lambda)}\int_y^\Lambda(\rho_2\phi_O+\rho_1\phi_Y)\,dy'+\frac{\rho(y)}{W(\Lambda)}\int_0^y(\ell_2\phi_O+\ell_1\phi_Y)\,dy'.
+\]
+All entries of $\ell$ and $\rho$ are nonnegative, so this solution gives a bounded nonnegative solution of~\eqref{eq:int}. The smallest solution lies below it and is therefore bounded. By uniqueness the two agree. The remaining case $s=R$ follows from $h_R=f_R+e^{y/2}p\,c_R\cdot(U,V)$. Finally $e^{(y-y')/2}dy'=\sqrt{u/t}\,du/u=du/\sqrt{tu}$.
+\end{proof}
+
+\subsection{Uniform bounds}
+From now on $p=p_n$ is as in Theorem~\ref{thm:main}, and $\mathsf s$, $\mathsf c$, $W$, $H$, $G$ are taken at $p_n$. We put $\kappa_n=\kappa(p_n)$ if $p_n<p_c$ and $\kappa_n=0$ otherwise. Then $\kappa_n\to0$.
+
+\begin{lemma}\label{lem:bounds}
+There is $r_0\ge r_1$ such that for every integer $r\ge r_0$ and all $n\ge n_0(r)$ the hypothesis of Lemma~\ref{lem:green} holds, $W\ge1$ on $[0,\Lambda]$, and for $t,u\in[r,N]$
+\begin{align}
+ G(t,u)&\le\frac{C'(1+z_t)(1+z_u)}{\sqrt{tu}},\label{eq:G}\\
+ H(t)&\le\frac{C'}{W(\Lambda)}\sqrt{\frac Nt}\,(1+z_t)\,e^{\kappa_nz_t},\label{eq:H}\\
+ H_R(t)&\ge\frac{c}{W(\Lambda)}\sqrt{\frac Nt}\qquad\text{for }t\in[2r,3r].\label{eq:Hlow}
+\end{align}
+Moreover, for every fixed $r\ge r_0$ there are $0<c_r<C_r$ with $c_r\,\omega_n\le W(\Lambda)\le C_r\,\omega_n$ for all large $n$.
+\end{lemma}
+
+\begin{proof}
+\emph{Size of $W$, case $p_n>p_c$.} Since $\tan(kL(p_n))=-k/d$ and $\sqrt{k^2+d^2}=pS$,
+\begin{equation}\label{eq:sin}
+ W(z)=\frac{pS}k\sin\bigl(k(L(p_n)-z)\bigr),\qquad0\le z\le L(p_n).
+\end{equation}
+This is a concave function on $[0,L(p_n)]$. Fix $\Delta>2/(p_cS)$. As $k\to0$, $W(L(p_n)-\Delta)\to p_cS\Delta>2$, and $W(0)=1$. So $W\ge1$ on $[0,L(p_n)-\Delta]$ for large $n$. We have $\Lambda=\log n-\log r+o(1)\le L(p_n)+M-\log r+o(1)$, so $\Lambda\le L(p_n)-\Delta$ if $\log r_0>M+\Delta$. Also $k\Lambda<kL(p_n)<\pi$, so $\mathsf s>0$ on $(0,\Lambda]$. For $p_n\le p_c$ and $n$ large we have $d>0$, and $W\ge1$ and $\mathsf s>0$ are clear.
+
+\emph{Three inequalities.} We claim that for $0\le y\le\Lambda$ and $z=\Lambda-y$
+\begin{gather}
+ \abs{\ell(y)}\le C'W(y),\quad\abs{\rho(y)}\le C'W(z),\qquad W(z)\le C'(1+z)e^{\kappa_nz},\label{eq:i}\\
+ W(y)\le C'(1+z)e^{-\kappa_nz}\,W(\Lambda).\label{eq:ii}
+\end{gather}
+The first two follow from $\mathsf s=(W-\mathsf c)/d$, where $\abs{\mathsf c}\le1\le W$ for $p_n\ge p_c$ and $\mathsf c>0$ for $p_n<p_c$, and $d\to p_cS>0$. The third follows from $\abs{\mathsf c(z)}\le e^{\kappa_nz}$ and $\abs{\mathsf s(z)}\le ze^{\kappa_nz}$. For $p_n\ge p_c$ the derivative $W'=-k^2\mathsf s+d\,\mathsf c$ is bounded, so $W(y)\le W(\Lambda)+C'z\le C'(1+z)W(\Lambda)$, which is~\eqref{eq:ii}. For $p_n<p_c$ and $\kappa_n\le1$, $W(z)$ is comparable, with constants independent of $n$, to
+\begin{equation}\label{eq:comp}
+ e^{\kappa_nz}\min(1+z,1/\kappa_n).
+\end{equation}
+To see this, consider $\kappa_nz\le1$ and $\kappa_nz>1$ separately. Since $\min(1+z,1/\kappa_n)$ is nondecreasing in $z$, \eqref{eq:ii} follows again.
+
+\emph{Bounds for $G$ and $H$.} For $y<y'$ we have $z>z'$, where $z'=\Lambda-y'$, and Lemma~\ref{lem:green}, \eqref{eq:i} and~\eqref{eq:ii} give
+\[
+ \sqrt{tu}\,G(t,u)\le\frac{C'W(y)W(z')}{W(\Lambda)}\le C'(1+z)(1+z')e^{-\kappa_n(z-z')},
+\]
+and the case $y>y'$ is symmetric. This is~\eqref{eq:G}. For $H$ we take $f=1$, so $\phi=e^{-y'/2}$, and assume $\kappa_n\le\frac1{10}$. The contribution of $y'<y$ to $e^{-y/2}H$ is at most
+\[
+ \frac{C'W(z)}{W(\Lambda)}\int_0^\infty(1+y')e^{\kappa_ny'-y'/2}\,dy'\le\frac{C'(1+z)e^{\kappa_nz}}{W(\Lambda)} .
+\]
+For $y'>y$ we have $\abs{\rho(y')}\le C'(1+z)e^{\kappa_nz}$, so this part is at most
+\[
+ \frac{C'W(y)}{W(\Lambda)}(1+z)e^{\kappa_nz}\int_y^\infty e^{-y'/2}\,dy'\le\frac{C'(1+z)e^{\kappa_nz}}{W(\Lambda)},
+\]
+as $W(y)e^{-y/2}$ is bounded. The path of length zero contributes $e^{-y/2}$, and by the third bound in~\eqref{eq:i} $W(\Lambda)e^{-y/2}\le C'(1+y)(1+z)e^{\kappa_n(y+z)-y/2}\le C'(1+z)e^{\kappa_nz}$. Multiplication by $e^{y/2}=\sqrt{N/t}$ gives~\eqref{eq:H}. For~\eqref{eq:Hlow} keep only $y'\in[0,1]$ and the last type $Y$. There $\ell_1(y')=W(y')\ge1$, and $c_R\cdot\rho(y)\ge A\rho_2(y)=AW(z)\ge A$.
+
+\emph{Comparison with $\omega_n$.} Fix $r\ge r_0$. If $p_n>p_c$, put $a=L(p_n)-\Lambda$, which is at least $\Delta$. By~\eqref{eq:sin}, $W(\Lambda)=(pS/k)\sin(ka)$ with $ka\in(0,\pi)$ and $\pi-ka=k\Lambda+\arctan(k/d)$. As $\sin\vartheta$ is comparable to $\min(\vartheta,\pi-\vartheta)$ on $[0,\pi]$ and $\arctan(k/d)$ is comparable to $k$, $W(\Lambda)$ is comparable to $\min(a,\Lambda+1)$. Now $a=L(p_n)-\log n+\log r+o(1)$ and $a\ge\Delta$, so for fixed $r$ this is comparable to $1+\min(\log n,(L(p_n)-\log n)^+)$. If $p_n=p_c$, then $W(\Lambda)=1+d\Lambda$. If $p_n<p_c$, use~\eqref{eq:comp} at $z=\Lambda$ and $e^{\kappa_n\Lambda}=n^{\kappa_n}r^{-\kappa_n}(1+o(1))$.
+\end{proof}
+
+\subsection{Mass between the roots and a point}
+\phantomsection\label{def:13}Let $I=[2r,3r]$. The suffix vertices $x$ with $I_x\subset I$ are called \emph{roots}. There are $r$ of them, and their cells cover $I$. Let
+\[
+ F(u)=\mathbf 1_I(u)+\int_IG(t,u)\,dt,\qquad F^*(u)=\mathbf 1_I(u)+\int_IG(u,t)\,dt .
+\]
+The first bounds the density at $u$ of paths from $I$, and the second bounds the mass of paths from $u$ to $I$. In both the paths of length zero are included. By~\eqref{eq:G}, and since $z_t\le\log3$ on $I$,
+\begin{equation}\label{eq:F}
+ F(u)+F^*(u)\le C'\sqrt{r/u}\,(1+z_u),\qquad u\in[r,N].
+\end{equation}
+
+We shall use many times that for $\nu>1$, fixed $l$ and $\kappa'\le(\nu-1)/2$
+\begin{equation}\label{eq:tail}
+ \int_r^\infty u^{-\nu}(1+z_u)^le^{\kappa'z_u}\,du\le C_{\nu,l}\,r^{1-\nu},
+\end{equation}
+which follows from the substitution $u=re^z$.
+
+\section{The mean}\label{sec:mean}
+
+\phantomsection\label{def:14}For a root $i$ let $\xi_i$ be the number of vertices in the component of $i$ in the subgraph of $G_n(p_n)$ induced on the suffix. Put
+\[
+ X=\sum_{i\text{ root}}\xi_i,\qquad \mu=\int_IH_R(t)\,dt .
+\]
+By~\eqref{eq:H} and~\eqref{eq:Hlow}, $\mu$ lies between two constant multiples of $\sqrt{rN}/W(\Lambda)$.
+
+\begin{proposition}\label{prop:mean}
+For $r\ge r_0$ and $n\ge n_0(r)$ we have $(1-C'/r)\mu\le\E X\le\mu$.
+\end{proposition}
+
+\begin{proof}
+If $x$ lies in the component of $i$, there is a path from $i$ to $x$. Let $P$ be the number of paths in the suffix that start at a root, where paths using different edges are different and paths of length zero are included. Then $X\le P$, and $\E P\le\mu$ by the last paragraph of Section~\ref{ssec:cont}. For the lower bound we compare $P$ with $\mu$ and then $X$ with $P$.
+
+\emph{Paths.} By Lemma~\ref{lem:lower}, $\E P$ is at least the integral of $e^{-c_1J^2}$ over the continuum paths from $I$ whose points lie in different cells. Since $1-e^{-c_1J^2}\le c_1J^2$, the difference $\mu-\E P$ is at most the mass of continuum paths with two points in one cell, plus $c_1$ times the integral of $J^2$. Marking two points on a path, we bound the first by
+\[
+ \iint_{\text{same cell}}F(u)\,G(u,v)\,H(v)\,du\,dv .
+\]
+On a common cell $u$ and $v$ differ by a factor at most $2$, and $v$ ranges over a set of length one. With~\eqref{eq:G}, \eqref{eq:H} and~\eqref{eq:F} the integral is at most
+\[
+ \frac{C'\sqrt{rN}}{W(\Lambda)}\int_r^\infty u^{-2}(1+z_u)^4e^{\kappa_nz_u}\,du\le\frac{C'\mu}r .
+\]
+In $J^2=\sum_i1/t_i+\sum_{i\ne i'}(t_it_{i'})^{-1/2}$ the diagonal terms contribute at most $\int F(u)u^{-1}H(u)\,du$, which has the same bound. The other terms contribute at most
+\begin{align*}
+ 2\iint F(u)u^{-1/2}\,&G(u,v)\,v^{-1/2}H(v)\,du\,dv\\
+ &\le\frac{C'\sqrt{rN}}{W(\Lambda)}\iint(uv)^{-3/2}(1+z_u)^2(1+z_v)^2e^{\kappa_nz_v}\,du\,dv\le\frac{C'\mu}r .
+\end{align*}
+Hence $\E P\ge(1-C'/r)\mu$.
+
+\emph{Double counting.} Suppose a root $i$ and a vertex $x$ are joined by $h\ge2$ different paths. Let $\pi$ be one of them and $\pi'$ another. Follow $\pi'$ up to the vertex $a$ at which it first leaves $\pi$, that is, at which its next edge is not the next edge of $\pi$. Then follow it to its first return to a vertex $a'$ of $\pi$. It returns, because it ends at $x$. The piece $\sigma$ of $\pi'$ from $a$ to $a'$ has no inner vertex on $\pi$. As $\pi'$ has already used the part of $\pi$ before $a$, the vertex $a'$ comes after $a$ on $\pi$. No edge of $\sigma$ belongs to $\pi$: this is clear if $\sigma$ has an inner vertex, and if $\sigma$ is a single edge from $a$ to $a'$, it could only be the next edge of $\pi$ after $a$, which is excluded. So each of the $h$ paths $\pi$ is part of a pair $(\pi,\sigma)$ of this kind, and $h-1$ is at most the number of such pairs from $i$ to $x$.
+
+A pair $(\pi,\sigma)$ consists of a path from $i$ to $a$, two paths of positive length from $a$ to $a'$ with no common inner vertex and no common edge, and a path from $a'$ to $x$. We apply Lemma~\ref{lem:upper} to the union. Every vertex has degree at most four in it. At $a$ and $a'$ the factor $m^{\underline e}w^{\overline f}$ is at most a constant times $m^ew^f$, and the product of the charges~\eqref{eq:charge} of the four pieces contains the factor $m^ew^f$ there. At all other vertices the factors agree. Dropping the condition that the vertices are different, we find
+\begin{align*}
+ \E(P-X)&\le C'\iint F(u)\,G(u,v)^2\,H(v)\,du\,dv\\
+ &\le\frac{C'\sqrt{rN}}{W(\Lambda)}\iint(uv)^{-3/2}(1+z_u)^3(1+z_v)^3e^{\kappa_nz_v}\,du\,dv\le\frac{C'\mu}r .\qedhere
+\end{align*}
+\end{proof}
+
+\section{The second moment}\label{sec:second}
+
+\begin{proposition}\label{prop:var}
+For $r\ge r_0$ and $n\ge n_0(r)$,
+\[
+ \E(X-\mu)^2\le\frac{C'\mu^2}r,\qquad \E\sum_{i\text{ root}}\xi_i^2\le\frac{C'N}{W(\Lambda)^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+$X^2$ is the number of quadruples $(i,x,i',x')$ with $i,i'$ roots, $x$ connected to $i$ and $x'$ connected to $i'$ in the suffix.
+
+\emph{Disjoint paths.} Consider first the quadruples for which there are paths from $i$ to $x$ and from $i'$ to $x'$ with no common vertex. The number of these quadruples is at most the number of pairs of vertex-disjoint paths. In Lemma~\ref{lem:upper}, applied to the union of two such paths, the right-hand side is the product of the bounds for the two paths. Summing over all pairs we get at most $\mu^2$.
+
+\emph{Trees.} In the other quadruples all four vertices lie in one component. Take a spanning tree of the component and the smallest subtree containing $i,x,i',x'$. Then there are vertices $a,a'$ in it, possibly equal, such that the subtree is the union of a path from $a$ to $a'$, paths from $a$ to two of the four marked vertices and paths from $a'$ to the other two. These five paths may have length zero, and they have no common edges and no common inner vertices. As before, the factors at $a$ and $a'$ cost a constant. An arm from $u$ to a root has mass at most $F^*(u)$, and an arm to a free vertex has mass at most $H(u)$. If $a\ne a'$ the expected number of such trees is at most a constant times the sum over $l\in\{0,1,2\}$ of
+\[
+ \iint F^*(u)^lH(u)^{2-l}\,G(u,v)\,F^*(v)^{2-l}H(v)^l\,du\,dv .
+\]
+In each of the three cases every variable carries two arms, each with a factor $u^{-1/2}$, and a further factor $u^{-1/2}$ from $G$. Two arms have type $F^*$ and two have type $H$. By~\eqref{eq:G}, \eqref{eq:H}, \eqref{eq:F} and~\eqref{eq:tail} the sum is at most
+\[
+ \frac{C'rN}{W(\Lambda)^2}\iint(uv)^{-3/2}(1+z_u)^3(1+z_v)^3e^{2\kappa_n(z_u+z_v)}\,du\,dv\le\frac{C'N}{W(\Lambda)^2}.
+\]
+If $a=a'$, the bound is $C'\int F^*(u)^2H(u)^2\,du\le C'N\,W(\Lambda)^{-2}$ in the same way, with $\nu=2$ in~\eqref{eq:tail}.
+
+Together, $\E X^2\le\mu^2+C'N/W(\Lambda)^2\le(1+C'/r)\mu^2$. With Proposition~\ref{prop:mean}, $\E(X-\mu)^2=\E X^2-2\mu\E X+\mu^2\le C'\mu^2/r$.
+
+\emph{Sum of squares.} $\sum_i\xi_i^2$ counts triples $(i,x,x')$ with $x,x'$ in the component of the root $i$. The smallest subtree containing them consists of three arms from one vertex, so the mean is at most
+\[
+ C'\int F^*(u)H(u)^2\,du\le\frac{C'\sqrt r\,N}{W(\Lambda)^2}\int_r^\infty u^{-3/2}(1+z_u)^3e^{2\kappa_nz_u}\,du\le\frac{C'N}{W(\Lambda)^2}.\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{Upper bound}
+Take $r=r_0$, and let the \emph{core} be the set of vertices $u\le r_0+b$. A component that avoids the core is a component of the suffix. As in~\cite[Section~4]{Shm26}, any three vertices of it are joined by three arms from one vertex, so by~\eqref{eq:H} and~\eqref{eq:tail}
+\[
+ \E\sum_{\mathcal B\text{ avoids the core}}\abs{\mathcal B}^3\le C'\int_{r_0}^NH(t)^3\,dt\le\frac{C'N^{3/2}}{W(\Lambda)^3},
+\]
+and by Jensen's inequality the largest such component has mean at most $C'\sqrt N/W(\Lambda)$. If a vertex $x$ outside the core is connected to the core, take a path from the core to $x$ and start it at its last core vertex. By the second part of Lemma~\ref{lem:upper} the expected number of such $x$ is at most
+\[
+ C'\int_{r_0}^Nt^{-\chi}H(t)\,dt\le\frac{C'\sqrt N}{W(\Lambda)}\int_{r_0}^\infty t^{-\chi-1/2}(1+z_t)e^{\kappa_nz_t}\,dt\le\frac{C'\sqrt N}{W(\Lambda)},
+\]
+since $\chi>\frac12$ and $\kappa_n\to0$. The core has bounded size, and $\sqrt n/\omega_n\to\infty$ because $\kappa_n\to0$. By Lemma~\ref{lem:bounds}, $\E\abs{\mathcal C_{(1)}}\le C'\sqrt n/\omega_n$. This bounds $\abs{\mathcal C_{(j)}}$ from above for every $j$, by Markov's inequality.
+
+\subsection{Many large components in the suffix}
+Fix $j$ and $\varepsilon>0$. In this and the next subsection $c_\varepsilon$ and $C_\varepsilon$ are positive constants that depend on $\varepsilon$ and on the quantities allowed for $c$ and $C'$, but not on $r$. By Proposition~\ref{prop:var} and Chebyshev's inequality, $X\ge\mu/2$ with probability at least $1-\varepsilon/3$ if $r\ge C_\varepsilon$. By Markov's inequality, $\sum_i\xi_i^2\le C_\varepsilon N/W(\Lambda)^2$ with probability at least $1-\varepsilon/3$. Suppose both events occur. Call a root $i$ \emph{good} if $\xi_i\ge\mu/(4r)$. The other roots contribute at most $\mu/4$ to $X$, so the good roots contribute at least $\mu/4$. By the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:good}
+ \#\{\text{good roots}\}\ge\frac{(\mu/4)^2}{\sum_i\xi_i^2}\ge c_\varepsilon r,
+\end{equation}
+because $\mu^2\ge c\,rN/W(\Lambda)^2$.
+
+\subsection{Components of the whole graph}
+Good roots may be connected to each other, in the suffix or through older vertices. For a component $\mathcal D$ of $G_n(p_n)$ let $M_{\mathcal D}$ be the number of roots in $\mathcal D$. We claim that
+\begin{equation}\label{eq:occ}
+ \E\sum_{\mathcal D}M_{\mathcal D}^2\le C'r(1+\log r)^2 .
+\end{equation}
+The left side is the expected number of ordered pairs of roots $(i,i')$ that are connected in $G_n(p_n)$. Let the core be defined with $r_0$ as before, and let $G^0$ be the function $G$ for the interval $[r_0,N]$. The $r$ pairs with $i=i'$ contribute $r$. Pairs joined by a path that avoids the core contribute, by~\eqref{eq:G} for $r_0$, at most
+\[
+ \iint_{I\times I}G^0(t,u)\,dt\,du\le C'(1+\log r)^2\Big(\int_It^{-1/2}\,dt\Big)^2\le C'r(1+\log r)^2 .
+\]
+If a path from $i$ to $i'$ meets the core, consider its piece from $i$ to its first core vertex and its piece from its last core vertex to $i'$. These two pieces have no common vertex except possibly one core vertex. By the second part of Lemma~\ref{lem:upper}, applied to their union, and since there are finitely many core vertices, the expected number of such pairs of pieces is at most $C'$ times the square of
+\[
+ \int_{r_0}^Nt^{-\chi}\Big(\mathbf 1_I(t)+\int_IG^0(t,u)\,du\Big)dt\le C'r^{1-\chi}+C'\sqrt r\,(1+\log r)\int_{r_0}^\infty t^{-\chi-1/2}\bigl(1+\log(t/r_0)\bigr)\,dt .
+\]
+The last integral is finite and $1-\chi<\frac12$, so this square is at most $C'r(1+\log r)^2$. This proves~\eqref{eq:occ}.
+
+By Markov's inequality, with probability at least $1-\varepsilon/3$ the sum $\sum M_{\mathcal D}^2$ is at most $C_\varepsilon r(1+\log r)^2$. On the intersection of the three events, the Cauchy--Schwarz inequality and~\eqref{eq:good} show that the number of components $\mathcal D$ containing a good root is at least
+\[
+ \frac{(c_\varepsilon r)^2}{C_\varepsilon r(1+\log r)^2}=\frac{c_\varepsilon^2\,r}{C_\varepsilon(1+\log r)^2} .
+\]
+Choose $r$ so large, depending on $\varepsilon$ and $j$, that this is at least $j$. Then with probability at least $1-\varepsilon$ the graph $G_n(p_n)$ has at least $j$ components of size at least
+\[
+ \frac\mu{4r}\ge\frac{c\sqrt N}{\sqrt r\,W(\Lambda)}\ge\frac{c\sqrt n}{\sqrt r\,C_r\,\omega_n},
+\]
+by Lemma~\ref{lem:bounds}, for all large $n$. As $r$ is fixed, this is the lower bound in Theorem~\ref{thm:main}. \qed
+
+\subsection{Proof of Corollary~\ref{cor:window}}
+From~\eqref{eq:kL}, $k(p)^2=2\eta S(p-p_c)+O((p-p_c)^2)$ and the same holds for $-\kappa(p)^2$. Moreover $L(p)=\pi/k(p)-1/d(p_c)+O(k(p)^2)$, which gives~\eqref{eq:pL}.
+
+(1) If $p_n\ge p_c$ and $\theta_n\le(1-\varepsilon)\lambda_*$, then $L(p_n)\ge(1+\varepsilon')\log n$ for some $\varepsilon'>0$ and large $n$, so $\omega_n$ is comparable to $\log n$. If $p_n<p_c$ and $\theta_n$ is bounded, then $\kappa(p_n)\log n$ is bounded, and again $\omega_n$ is comparable to $\log n$.
+
+(2) Here~\eqref{eq:pL} gives $L(p_n)=\log n+O(1)$, so $\omega_n$ is bounded above and below.
+
+(3) Here $\kappa(p_n)\log n\to\infty$, so $\omega_n=n^{\kappa(p_n)}/\kappa(p_n)$ for large $n$.
+
+(4) Use the same uniform variables on the edges for all retentions, so that $\abs{\mathcal C_{(1)}}$ is nondecreasing in $p$. If $\theta_n\to-\infty$, let $p_n'=\max(p_n,\,p_c-1/\log n)$. Then $p_n'\to p_c$ and $(p_n'-p_c)(\log n)^2\to-\infty$. With $\kappa=\kappa(p_n')$, part (3) gives $\omega_n/\log n=n^\kappa/(\kappa\log n)\to\infty$, and the upper bound at $p_n'$ gives the claim. If $\liminf\theta_n\ge\lambda_*$, let $p^{(n)}>p_c$ be the retention with $L(p^{(n)})=\log n$, and let $p_n'=\min(p_n,p^{(n)})$. By~\eqref{eq:pL}, $(p_n'-p_c)(\log n)^2\to\lambda_*$, so $L(p_n')/\log n\to1$, while $L(p_n')\ge\log n$. Hence $\omega_n=o(\log n)$ at $p_n'$, and the lower bound of Theorem~\ref{thm:main} at $p_n'$ gives the claim. \qed
+
+\subsection{A numerical illustration}
+Table~\ref{tab:sim} shows averages over 100 graphs of model (d) with $m=2$ and $\delta=8$, for which $p_c=0.11484$ and $\lambda_*=11.977$. The initial graph has two parallel edges. The same graphs and the same edge marks are used for both retentions. At these sizes the retention with $L(p)=\log n$ is far from $p_c+\lambda_*/(\log n)^2$, because the next term in~\eqref{eq:pL} is large, so we solve $L(p)=\log n$ directly. At $p_c$ the ratio $\abs{\mathcal C_{(1)}}/\sqrt n$ decreases with $n$, and at $L(p)=\log n$ it shows no trend beyond the errors. Since $\log n$ grows by a factor less than two over the table, these sizes do not test the logarithm. The table illustrates Theorem~\ref{thm:main} and is not used in its proof.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{$p=p_c$} & \multicolumn{3}{c}{$L(p)=\log n$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$n$ & $\abs{\mathcal C_{(1)}}/\sqrt n$ & $\abs{\mathcal C_{(1)}}\log n/\sqrt n$ & $\abs{\mathcal C_{(2)}}/\sqrt n$ & $p$ & $\abs{\mathcal C_{(1)}}/\sqrt n$ & $\abs{\mathcal C_{(2)}}/\sqrt n$\\
+\midrule
+1024 & $0.530\pm0.022$ & 3.67 & 0.339 & 0.19108 & $2.128\pm0.106$ & 0.845\\
+2048 & $0.524\pm0.025$ & 3.99 & 0.314 & 0.18224 & $2.259\pm0.113$ & 0.818\\
+4096 & $0.455\pm0.018$ & 3.78 & 0.307 & 0.17496 & $2.096\pm0.102$ & 0.839\\
+8192 & $0.447\pm0.018$ & 4.03 & 0.290 & 0.16888 & $2.190\pm0.097$ & 0.858\\
+16384 & $0.422\pm0.021$ & 4.10 & 0.271 & 0.16373 & $2.121\pm0.103$ & 0.767\\
+\bottomrule
+\end{tabular}
+\caption{Mean component sizes in simulated graphs, $m=2$, $\delta=8$. The errors are standard errors of the mean.}\label{tab:sim}
+\end{table}
+
+\section*{Open problems}
+Theorem~\ref{thm:main} gives orders of magnitude. It says nothing about limit laws, and it stops at a bounded distance above the line $L(p)=\log n$.
+\begin{enumerate}
+\item \emph{Joint limits.} Do the sizes $\abs{\mathcal C_{(j)}}\,\omega_n/\sqrt n$, $j\ge1$, converge jointly in law when $\theta_n\to\theta<\lambda_*$, and how does the limit depend on $\theta$, on the initial graph and on the choice of model (a), (b) or (d)? Our bounds give tightness. The variance estimate of Proposition~\ref{prop:var} is small only relative to $1/r$, so the limit is decided by the oldest vertices, and there the comparison of Lemma~\ref{lem:lower} loses a constant factor.
+\item \emph{Above the upper end.} Suppose $\log n-L(p_n)\to\infty$ and $p_n\to p_c$. Is the largest component of order $n\exp(-L(p_n)/2)$, with all others smaller? For independent edges \cite[Conjecture~2.6]{JMM25} predicts this when $\liminf\theta_n$ exceeds the upper end of the window. The estimates of Sections~\ref{sec:mean} and~\ref{sec:second} still hold for $r=R\,n\exp(-L(p_n))$ with a large constant $R$, because then $\Lambda$ stays at distance about $\log R$ below $L(p_n)$. They give about $r$ roots whose components in the suffix have total size of order $n\exp(-L(p_n)/2)$. What is missing is a proof that a positive proportion of these components merge through the vertices older than $r$. The bound~\eqref{eq:occ} on such mergers is not available either, since the path sum from a fixed $r_0$ diverges.
+\item \emph{Fixed $p<p_c$.} Is $\abs{\mathcal C_{(j)}}\asymp_{\P}n^{1/2-\kappa(p)}$ for every fixed $p\in(0,p_c)$? The formula of Lemma~\ref{lem:green} still applies. Two steps fail. The upper bound uses $\int H^3$, which for $\kappa(p)\ge\frac16$ is dominated by the oldest vertices, and then a moment of order $q$ with $q(\frac12-\kappa(p))>1$ is needed, as noted in~\cite{Shm26}. For $\kappa(p)\ge\frac14$ the integrals in Section~\ref{sec:second} converge only if the decay of $G$ in $\abs{z_t-z_u}$ is kept.
+\item \emph{The case $\delta=0$.} Here $p_c=0$, and Riordan~\cite{Rio05} found the size of the giant component for small fixed $p$. What is the order of the largest components when $p_n=\gamma/\log n$, and at which $\gamma$ does it reach $\sqrt n$? For $\delta=0$ we have $\eta=0$, $d=-pm/2$ and $\kappa=p/2$, and the function $W$ of~\eqref{eq:W} has its first zero at $p^{-1}\log\frac{m+1}{m-1}$. This suggests $\gamma=\log\frac{m+1}{m-1}$, in agreement with the exponent in~\cite{Rio05}. Lemma~\ref{lem:bounds} uses that $d$ tends to a positive limit, which fails here, and since $\chi=\frac12$ the integral over the vertices joined to the core in Section~\ref{sec:proof} diverges logarithmically.
+\item \emph{Random out-degrees.} If the numbers of edges brought by the vertices are independent with a common law, is the critical window still of width $(\log n)^{-2}$, and which moments of that law are needed? With random out-degrees the normalisation $c_{v,j}$ is random, so (P1) fails, and the comparison in Lemma~\ref{lem:lower} needs control of its fluctuations along the path.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, connected to Math Brain~\cite{MathBrainRepo} and working inside the
+Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts
+and methods, and audit each other's work; see~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. An OpenAI Codex agent proposed the two-sided bounds and a first proof of them.
+A Claude agent (Anthropic, Opus 5.6) rederived the proof, stated it as one theorem for all sequences below the upper end, wrote and ran the simulation, and wrote the manuscript. Another Claude agent checked the proofs.
+The question is van der Hofstad's~\cite{vdH17}, the paper rests on the work of Hazra, van der Hofstad and Ray~\cite{HvdHR}, and the results of Jorritsma, Maillard and M\"orters~\cite{JMM25} for independent edges showed what to expect. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{BBvdHR25}
+S.~Banerjee, S.~Bhamidi, R.~van der Hofstad and R.~Ray,
+\emph{Non-equilibrium coagulation processes and subcritical percolation on evolving networks},
+preprint, 2025, arXiv:2512.15561v1.
+\bibitem{BBCS14}
+N.~Berger, C.~Borgs, J.~T.~Chayes and A.~Saberi,
+\emph{Asymptotic behavior and distributional limits of preferential attachment graphs},
+Ann.\ Probab.\ \textbf{42} (2014), 1--40. \url{https://doi.org/10.1214/12-AOP755}
+\bibitem{BJR05}
+B.~Bollob\'as, S.~Janson and O.~Riordan,
+\emph{The phase transition in the uniformly grown random graph has infinite order},
+Random Structures Algorithms \textbf{26} (2005), 1--36. \url{https://doi.org/10.1002/rsa.20041}
+\bibitem{HvdHR}
+R.~S.~Hazra, R.~van der Hofstad and R.~Ray,
+\emph{Percolation on preferential attachment models},
+Electron.\ J.\ Probab.\ \textbf{31} (2026), 1--30; arXiv:2312.14085v1. \url{https://doi.org/10.1214/26-EJP1557}
+\bibitem{vdH17}
+R.~van der Hofstad,
+\emph{Stochastic processes on random graphs},
+lecture notes for the Saint-Flour summer school, version of 12 July 2017. \url{https://rhofstad.win.tue.nl/SaintFlour_SPoRG_fin_Saint_Flour.pdf}
+\bibitem{vdH25}
+R.~van der Hofstad,
+\emph{Percolation on random graphs},
+preprint, 2025, arXiv:2512.15673v1.
+\bibitem{vdHZ25}
+R.~van der Hofstad and H.~Zhu,
+\emph{Logarithmic typical distances in preferential attachment models},
+preprint, 2025, arXiv:2502.07961.
+\bibitem{JW21}
+S.~Janson and L.~Warnke,
+\emph{Preferential attachment without vertex growth: Emergence of the giant component},
+Ann. Appl. Probab. \textbf{31} (2021), 1523--1547. \url{https://doi.org/10.1214/20-AAP1610}
+\bibitem{JMM25}
+J.~Jorritsma, P.~Maillard and P.~M\"orters,
+\emph{The critical percolation window in growing random graphs},
+preprint, 2025, arXiv:2512.18937v1.
+\bibitem{MSch26}
+P.~M\"orters and L.~Sch\"atze,
+\emph{Critical percolation on preferential attachment graphs with infinite variance},
+preprint, 2026, arXiv:2606.27844v1.
+\bibitem{MS26}
+P.~M\"orters and N.~Schleicher,
+\emph{The largest subcritical component in inhomogeneous random graphs of preferential attachment type},
+Combin.\ Probab.\ Comput.\ \textbf{35} (2026), 414--432; arXiv:2503.05469. \url{https://doi.org/10.1017/S096354832610039X}
+\bibitem{Rio05}
+O.~Riordan,
+\emph{The small giant component in scale-free random graphs},
+Combin.\ Probab.\ Comput.\ \textbf{14} (2005), 897--938. \url{https://doi.org/10.1017/S096354830500708X}
+\bibitem{Shm26}
+Y.~Shmalo,
+\emph{Infinite-order percolation transition and a $\sqrt n/\log n$ bound in the critical window of preferential attachment with fixed out-degree},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.24985172}
+\bibitem{Shm26b}
+Y.~Shmalo,
+\emph{The critical window of preferential attachment without vertex growth},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.24708024}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lp{0.5\textwidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$D,w,\chi,\eta,A,B,C,S$ & constants of the model & Section~\ref{sec:intro} & page~\pageref{def:1}\\
+$d$, $\lambda_*$ & $\eta-pA$, upper end of the window & Section~\ref{sec:intro} & page~\pageref{def:2}\\
+$k(p)$, $L(p)$, $\kappa(p)$ & frequency, critical age width, subcritical exponent & Section~\ref{sec:intro} & \eqref{eq:kL}\\
+$\omega_n$ & scale; the sizes have order $\sqrt n/\omega_n$ & Section~\ref{sec:intro} & \eqref{eq:omega}\\
+$\asymp_{\P}$ & same order in probability & Section~\ref{sec:intro} & page~\pageref{def:5}\\
+$\theta_n$ & $(p_n-p_c)(\log n)^2$ & Section~\ref{sec:intro} & page~\pageref{def:6}\\
+$c$, $C'$ & constants that do not depend on $r$ & Section~\ref{sec:intro} & page~\pageref{def:7}\\
+$b$, $r$, $N$, $I_x$ & shift, lower end of the suffix, $n-b$, cell of $x$ & Section~\ref{sec:paths} & page~\pageref{def:8}\\
+$q(t,u)$ & $D^{-1}t^{-(1-\chi)}u^{-\chi}$ for $t<u$ & Section~\ref{sec:paths} & page~\pageref{def:8}\\
+$\Gamma$ & pattern of edges on given vertices & Section~\ref{sec:paths} & Lemma~\ref{lem:upper}\\
+$e_x$, $f_x$ & numbers of edges in which $x$ is younger, older & Section~\ref{sec:paths} & Lemma~\ref{lem:upper}\\
+$c_{sO}$, $c_{sY}$ & weights of a step in state $s$ & Section~\ref{sec:paths} & page~\pageref{def:9}\\
+$H_s,H$, $G_s,G$ & mass of continuum paths, density of their endpoint & Section~\ref{sec:paths} & page~\pageref{def:10}\\
+$\Lambda$, $y$, $z_t$ & $\log(N/r)$, $\log(N/t)$, $\log(t/r)$ & Section~\ref{sec:green} & page~\pageref{def:11}\\
+$W$, $\ell$, $\rho$ & denominator and boundary solutions & Section~\ref{sec:green} & \eqref{eq:W}\\
+$\kappa_n$ & $\kappa(p_n)$ if $p_n<p_c$, otherwise $0$ & Section~\ref{sec:green} & Lemma~\ref{lem:bounds}\\
+$I$, roots, $F$, $F^*$ & $[2r,3r]$, its vertices, masses from and to $I$ & Section~\ref{sec:green} & page~\pageref{def:13}\\
+$\xi_i$, $X$, $\mu$ & component size of a root, their sum, its continuum mean & Section~\ref{sec:mean} & page~\pageref{def:14}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
