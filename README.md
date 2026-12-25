@@ -1,5 +1,7 @@
 # The critical window for percolation on preferential attachment graphs with fixed out-degree
 
+Zenodo: [doi:10.5281/zenodo.25565394](https://doi.org/10.5281/zenodo.25565394) (all versions).
+
 Yitzchak Shmalo
 
 Vertices arrive one at a time. Each brings m ≥ 2 edges and attaches them to earlier vertices with probability proportional to degree
